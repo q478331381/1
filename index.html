@@ -62,7 +62,7 @@ body{font-family:微软雅黑;background:#f6f8fc;}
 .info{font-size:20px;color:#666;margin-bottom:15px;}
 .time{font-size:20px;color:red;margin-bottom:15px;}
 .q-box{
-    font-size:32px;
+    font-size:28px;
     margin:40px 0;
     font-weight:bold;
     position:relative;
@@ -78,8 +78,13 @@ body{font-family:微软雅黑;background:#f6f8fc;}
 }
 
 .opt-box{margin:20px 0;}
+/* 大小于按钮组 */
+.symbol-opt{display:none;}
+/* ABCD选项按钮组 */
+.abcd-opt{display:none;}
+
 .opt-btn{
-    font-size:24px;padding:10px 20px;margin:8px;border:none;border-radius:8px;
+    font-size:22px;padding:10px 20px;margin:8px;border:none;border-radius:8px;
     background:#fff;border:2px solid #2385ee;color:#2385ee;cursor:pointer;
 }
 .opt-btn.active{
@@ -134,21 +139,29 @@ button{font-size:20px;padding:10px 26px;margin:0 8px;border:none;border-radius:8
 
 <div id="tianyiSubPage">
     <div class="sub-title">天逸专用训练</div>
-    <!-- 修改名称：口算比赛训练 -->
     <button class="entry-btn" onclick="goStart('tianyi')">口算比赛训练</button>
     <button class="entry-btn" onclick="goStart('english')">一年级英语训练</button>
     <button class="entry-btn" onclick="backHome()" style="background:#6c757d">返回首页</button>
 </div>
 
 <div id="examPage">
-    <div class="info">第 <span id="curr">1</span> 题 / 共100题</div>
+    <div class="info">第 <span id="curr">1</span> 题 / 共<span id="totalNum">100</span>题</div>
     <div class="time">剩余时间：<span id="countDown">10:00</span></div>
     <div class="q-box" id="qShow"></div>
 
-    <div class="opt-box">
+    <!-- 大小于号按钮 只给口算用 -->
+    <div class="opt-box symbol-opt">
         <button class="opt-btn" onclick="selectOpt('A')">A. ＞</button>
         <button class="opt-btn" onclick="selectOpt('B')">B. ＜</button>
         <button class="opt-btn" onclick="selectOpt('C')">C. ＝</button>
+    </div>
+
+    <!-- ABCD选项按钮 给常识、英语用 -->
+    <div class="opt-box abcd-opt">
+        <button class="opt-btn" onclick="selectOpt('A')">A</button>
+        <button class="opt-btn" onclick="selectOpt('B')">B</button>
+        <button class="opt-btn" onclick="selectOpt('C')">C</button>
+        <button class="opt-btn" onclick="selectOpt('D')">D</button>
     </div>
 
     <div class="input-box">
@@ -173,7 +186,6 @@ button{font-size:20px;padding:10px 26px;margin:0 8px;border:none;border-radius:8
 </div>
 
 <script>
-const total = 100;
 const COUNT_DOWN_SEC = 600;
 let qList = [];
 let userAnswers = [];
@@ -184,6 +196,7 @@ let currentSel = "";
 let wrongArr = [];
 let isTimeUp = false;
 let currMode = "tianyi";
+let total = 100;
 
 const englishPool = [
     {type:'choice',txt:'苹果 英文是？<br>A.banana  B.apple  C.cat  D.dog',res:'B'},
@@ -208,9 +221,7 @@ const englishPool = [
     {type:'choice',txt:'五 英文是？<br>A.four  B.five  C.nine  D.ten',res:'B'}
 ];
 
-// 新版常识题库：原有生活常识 + 新增世界地理知识
 const commonPool = [
-    // 原有生活常识
     {type:'choice',txt:'一年有几个季节？<br>A.3个  B.4个  C.5个  D.6个',res:'B'},
     {type:'choice',txt:'春天过后是什么季节？<br>A.冬天  B.秋天  C.夏天  D.雨季',res:'C'},
     {type:'choice',txt:'最冷的季节是？<br>A.春天  B.夏天  C.秋天  D.冬天',res:'D'},
@@ -221,7 +232,6 @@ const commonPool = [
     {type:'choice',txt:'绿灯表示？<br>A.停下  B.通行  C.等待  D.休息',res:'B'},
     {type:'choice',txt:'下雨要带什么？<br>A.帽子  B.雨伞  C.手套  D.围巾',res:'B'},
     {type:'choice',txt:'什么动物最爱吃竹子？<br>A.老虎  B.熊猫  C.兔子  D.猴子',res:'B'},
-    // 世界地理知识
     {type:'choice',txt:'我们生活的大洲是？<br>A.欧洲  B.亚洲  C.非洲  D.美洲',res:'B'},
     {type:'choice',txt:'世界最大的洲是？<br>A.亚洲  B.大洋洲  C.欧洲  D.非洲',res:'A'},
     {type:'choice',txt:'地球表面最多的是？<br>A.陆地  B.海洋  C.森林  D.沙漠',res:'B'},
@@ -248,8 +258,14 @@ function shuffleArr(arr){
     return a;
 }
 
-// 口算比赛训练（原一年级数学）
+function hideAllOpt(){
+    document.querySelector(".symbol-opt").style.display = "none";
+    document.querySelector(".abcd-opt").style.display = "none";
+}
+
 function createQTianyi(){
+    total = 100;
+    document.getElementById("totalNum").innerText = total;
     qList=[];userAnswers=[];wrongArr=[];isTimeUp=false;
     for(let i=0;i<total;i++){
         let type=Math.random()>0.5?'calc':'compare';
@@ -283,9 +299,13 @@ function createQTianyi(){
         }
         userAnswers[i] = "";
     }
+    hideAllOpt();
+    document.querySelector(".symbol-opt").style.display = "block";
 }
 
 function createQTianqing(){
+    total = 100;
+    document.getElementById("totalNum").innerText = total;
     qList=[];userAnswers=[];wrongArr=[];isTimeUp=false;
     for(let i=0;i<total;i++){
         let r=Math.random();
@@ -312,24 +332,31 @@ function createQTianqing(){
             qList.push({type:'compare',txt,res,symbol:''});
         }
     }
+    hideAllOpt();
+    document.querySelector(".symbol-opt").style.display = "block";
 }
 
 function createQEnglish(){
+    total = 20;
+    document.getElementById("totalNum").innerText = total;
     let pool = shuffleArr(englishPool);
-    qList = [];
-    while(qList.length < total) qList.push(...pool);
-    qList = qList.slice(0,total);
+    qList = pool.slice(0,total);
     userAnswers=[];wrongArr=[];isTimeUp=false;
     for(let i=0;i<total;i++) userAnswers[i]="";
+    hideAllOpt();
+    document.querySelector(".abcd-opt").style.display = "block";
 }
 
 function createQCommon(){
+    total = 20;
+    document.getElementById("totalNum").innerText = total;
     let pool = shuffleArr(commonPool);
-    qList = [];
-    while(qList.length < total) qList.push(...pool);
-    qList = qList.slice(0,total);
+    qList = pool.slice(0,total);
     userAnswers=[];wrongArr=[];isTimeUp=false;
     for(let i=0;i<total;i++) userAnswers[i]="";
+    hideAllOpt();
+    // 常识显示 ABCD 按钮，彻底去掉大小于
+    document.querySelector(".abcd-opt").style.display = "block";
 }
 
 function goTianyiSub(){
@@ -337,20 +364,11 @@ function goTianyiSub(){
     document.getElementById("tianyiSubPage").style.display = "flex";
 }
 
-// 选符号自动填入横线
 function selectOpt(s){
     if(isTimeUp)return;
     currentSel=s;
     document.querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('active'));
     event.target.classList.add('active');
-
-    let sym = '';
-    if(s==='A') sym='＞';
-    if(s==='B') sym='＜';
-    if(s==='C') sym='＝';
-    
-    let line = document.querySelector('.symbol-line');
-    if(line) line.innerText = sym;
 }
 
 function goStart(mode){
@@ -447,7 +465,8 @@ function showQ(){
     document.getElementById("curr").innerText=now+1;
     document.getElementById("qShow").innerHTML=q.txt;
 
-    document.querySelector(".opt-box").style.display="none";
+    document.querySelector(".symbol-opt").style.display="none";
+    document.querySelector(".abcd-opt").style.display="none";
     document.querySelector(".input-box").style.display="none";
     currentSel="";
     document.getElementById("userAns").value="";
@@ -455,8 +474,10 @@ function showQ(){
 
     if(q.type==='calc'){
         document.querySelector(".input-box").style.display="block";
-    }else{
-        document.querySelector(".opt-box").style.display="block";
+    }else if(q.type==='compare'){
+        document.querySelector(".symbol-opt").style.display="block";
+    }else if(q.type==='choice'){
+        document.querySelector(".abcd-opt").style.display="block";
     }
 
     document.getElementById("submitBtn").style.display="none";
@@ -470,8 +491,8 @@ function nextQ(){
     if(now>=total){
         document.getElementById("nextBtn").style.display="none";
         document.getElementById("submitBtn").style.display="inline-block";
-        document.getElementById("qShow").innerText="100道题目完成，请提交批改";
-        document.querySelector(".opt-box").style.display="none";
+        document.getElementById("qShow").innerText=`${total}道题目完成，请提交批改`;
+        hideAllOpt();
         document.querySelector(".input-box").style.display="none";
         clearInterval(countDownTimer);
         return;
@@ -486,7 +507,7 @@ function submitAll(){
         else wrongArr.push(i);
     }
     let rate=(right/total*100).toFixed(1);
-    document.getElementById("resText").innerText=`共100题 答对${right}题 正确率${rate}%`;
+    document.getElementById("resText").innerText=`共${total}题 答对${right}题 正确率${rate}%`;
     document.getElementById("encourageText").innerText=getRandomEncourage();
     if(wrongArr.length>0) document.getElementById("wrongBtn").style.display="inline-block";
     document.getElementById("nextBtn").style.display="none";
@@ -500,7 +521,7 @@ function showWrong(){
     wrongArr.forEach(idx=>{
         let q=qList[idx];
         let my=userAnswers[idx]||"未作答";
-        let rightTxt = q.res==="A" ? "＞" : q.res==="B" ? "＜" : q.res==="C" ? "＝" : q.res;
+        let rightTxt = q.res;
         html+=`<div class="wrong-item">第${idx+1}题 ${q.txt}<br><span class="my-ans">你的答案：${my}</span> <span class="right-ans">正确答案：${rightTxt}</span></div>`;
     });
     document.getElementById("wrongList").innerHTML=html;
