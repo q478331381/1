@@ -63,13 +63,20 @@ body{font-family:微软雅黑;background:#f6f8fc;}
 .fill-sym{display:inline-block;width:60px;text-align:center;color:#e53935;font-weight:bold;border-bottom:3px solid #333;margin:0 8px;}
 
 .opt-box{margin:20px 0;display:none;}
-.opt-btn{font-size:28px;padding:10px 25px;margin:0 8px;border:none;border-radius:8px;background:#fff;border:2px solid #2385ee;color:#2385ee;cursor:pointer;}
+.opt-btn{
+    font-size:28px;padding:10px 25px;margin:0 8px;border:none;border-radius:8px;
+    background:#fff;border:2px solid #2385ee;color:#2385ee;cursor:pointer;
+}
+.opt-btn.active{
+    background:#2385ee;color:#fff;
+}
 
 .input-box{display:none;margin:20px 0;}
 #userAns{font-size:30px;width:120px;padding:8px;text-align:center;border:2px solid #999;border-radius:8px;}
 
 .btn{margin-top:30px;}
 button{font-size:22px;padding:10px 30px;margin:0 10px;border:none;border-radius:8px;background:#2385ee;color:#fff;cursor:pointer;}
+#prevBtn{background:#6c757d;}
 #submitBtn{background:#28a745;display:none;}
 #wrongBtn{background:#ff9800;display:none;}
 .result{font-size:26px;color:green;font-weight:bold;margin-top:30px;}
@@ -108,6 +115,7 @@ button{font-size:22px;padding:10px 30px;margin:0 10px;border:none;border-radius:
     </div>
 
     <div class="btn">
+        <button id="prevBtn" onclick="prevQ()">上一题</button>
         <button id="nextBtn" onclick="nextQ()">下一题</button>
         <button id="submitBtn" onclick="submitAll()">提交批改</button>
         <button id="wrongBtn" onclick="showWrong()">查看错题</button>
@@ -233,7 +241,7 @@ function createQ(){
             let b = Math.floor(Math.random()*10);
             let val = a + b;
             let num = Math.floor(Math.random()*20);
-            let txt = `${a}+${b}<span class="fill-sym" id="symSpan"></span>${num}`;
+            let txt = `${a}+${b}<span class="fill-sym"></span>${num}`;
             let res;
             if(val > num) res = '>';
             else if(val < num) res = '<';
@@ -248,8 +256,12 @@ function createQ(){
 function selectOpt(s){
     if(isTimeUp) return;
     currentSel = s;
-    let span = document.getElementById("symSpan");
-    if(span) span.innerText = s;
+    
+    document.querySelectorAll('.opt-btn').forEach(btn=>btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    let symEl = document.querySelector(".fill-sym");
+    if(symEl) symEl.innerText = s;
 }
 
 function goStart(){
@@ -307,13 +319,24 @@ function showQ(){
     document.querySelector(".input-box").style.display = "none";
     currentSel = "";
     document.getElementById("userAns").value = "";
+    document.querySelectorAll('.opt-btn').forEach(btn=>btn.classList.remove('active'));
 
     if(q.type === 'compare'){
         document.querySelector(".opt-box").style.display = "block";
-        let span = document.getElementById("symSpan");
-        if(span) span.innerText = userAnswers[now]||"";
+        let saved = userAnswers[now];
+        if(saved){
+            currentSel = saved;
+            let btns = document.querySelectorAll('.opt-btn');
+            btns.forEach(b=>b.classList.remove('active'));
+            if(saved === '>') btns[0].classList.add('active');
+            if(saved === '=') btns[1].classList.add('active');
+            if(saved === '<') btns[2].classList.add('active');
+            let symEl = document.querySelector(".fill-sym");
+            if(symEl) symEl.innerText = saved;
+        }
     }else{
         document.querySelector(".input-box").style.display = "block";
+        document.getElementById("userAns").value = userAnswers[now] || "";
         if(!isTimeUp) document.getElementById("userAns").focus();
     }
 
@@ -323,12 +346,22 @@ function showQ(){
     document.getElementById("encourageText").innerText = "";
 }
 
+// 上一题
+function prevQ(){
+    if(isTimeUp) return;
+    if(now <= 0) return;
+    saveCurrentAnswer();
+    now--;
+    showQ();
+}
+
 function nextQ(){
     if(isTimeUp) return;
     saveCurrentAnswer();
     now++;
     if(now >= total){
         document.getElementById("nextBtn").style.display = "none";
+        document.getElementById("prevBtn").style.display = "none";
         document.getElementById("submitBtn").style.display = "inline-block";
         document.getElementById("qShow").innerText = "100道题目已完成，请提交批改";
         document.querySelector(".opt-box").style.display = "none";
@@ -359,6 +392,7 @@ function submitAll(){
     if(wrongArr.length > 0){
         document.getElementById("wrongBtn").style.display = "inline-block";
     }
+    document.getElementById("prevBtn").style.display = "none";
     document.getElementById("nextBtn").style.display = "none";
     document.getElementById("submitBtn").style.display = "none";
 
@@ -389,6 +423,5 @@ function backToExam(){
 showDateAndCount();
 showRandomMotto();
 </script>
-
 </body>
 </html>
