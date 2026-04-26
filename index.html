@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>天逸专用口算训练</title>
+<title>口算训练合集</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:微软雅黑;background:#f6f8fc;}
 
+/* 首页布局 */
 #homePage{
     width:100vw;
     height:100vh;
@@ -31,10 +32,11 @@ body{font-family:微软雅黑;background:#f6f8fc;}
     font-size:48px;
     font-weight:bold;
     color:#1976D2;
-    margin-bottom:60px;
+    margin-bottom:40px;
     text-shadow: 0 1px 2px rgba(0,0,0,0.1);
 }
-#startBtn{
+/* 双入口按钮 */
+.entry-btn{
     font-size:24px;
     padding:15px 40px;
     border:none;
@@ -44,15 +46,17 @@ body{font-family:微软雅黑;background:#f6f8fc;}
     cursor:pointer;
     box-shadow: 0 4px 12px rgba(35,133,238,0.3);
     transition: all 0.2s ease;
+    margin:12px 0;
+    width:260px;
 }
-#startBtn:hover{
+.entry-btn:hover{
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(35,133,238,0.4);
 }
 .home-random-motto{
     font-size:18px;
     color:#666;
-    margin-top:24px;
+    margin-top:30px;
     letter-spacing:1px;
 }
 
@@ -76,9 +80,9 @@ body{font-family:微软雅黑;background:#f6f8fc;}
 
 .btn{margin-top:30px;}
 button{font-size:22px;padding:10px 30px;margin:0 10px;border:none;border-radius:8px;background:#2385ee;color:#fff;cursor:pointer;}
-#prevBtn{background:#6c757d;}
 #submitBtn{background:#28a745;display:none;}
 #wrongBtn{background:#ff9800;display:none;}
+#backHomeBtn{background:#6c757d;}
 .result{font-size:26px;color:green;font-weight:bold;margin-top:30px;}
 .encourage{font-size:22px;color:#9c27b0;margin-top:15px;line-height:1.6;}
 
@@ -92,10 +96,12 @@ button{font-size:22px;padding:10px 30px;margin:0 10px;border:none;border-radius:
 </head>
 <body>
 
+<!-- 首页：双选择入口 -->
 <div id="homePage">
     <div class="home-info" id="dateCountInfo"></div>
-    <div class="home-title">天逸专用训练</div>
-    <button id="startBtn" onclick="goStart()">开始训练</button>
+    <div class="home-title">口算训练中心</div>
+    <button class="entry-btn" onclick="goStart('tianyi')">天逸专用训练</button>
+    <button class="entry-btn" onclick="goStart('tianqing')">天晴专用训练</button>
     <div class="home-random-motto" id="randomMotto"></div>
 </div>
 
@@ -115,10 +121,10 @@ button{font-size:22px;padding:10px 30px;margin:0 10px;border:none;border-radius:
     </div>
 
     <div class="btn">
-        <button id="prevBtn" onclick="prevQ()">上一题</button>
         <button id="nextBtn" onclick="nextQ()">下一题</button>
         <button id="submitBtn" onclick="submitAll()">提交批改</button>
         <button id="wrongBtn" onclick="showWrong()">查看错题</button>
+        <button id="backHomeBtn" onclick="backHome()">返回首页</button>
     </div>
     <div class="result" id="resText"></div>
     <div class="encourage" id="encourageText"></div>
@@ -127,7 +133,8 @@ button{font-size:22px;padding:10px 30px;margin:0 10px;border:none;border-radius:
 <div id="wrongPage">
     <div class="wrong-title">错题回顾</div>
     <div id="wrongList"></div>
-    <button id="backBtn" onclick="backToExam()">返回</button>
+    <button id="backBtn" onclick="backToExam()">返回做题</button>
+    <button id="backHomeBtn" onclick="backHome()">返回首页</button>
 </div>
 
 <script>
@@ -141,6 +148,7 @@ let remainSec = COUNT_DOWN_SEC;
 let currentSel = "";
 let wrongArr = [];
 let isTimeUp = false;
+let currMode = "tianyi";
 
 const mottoList = [
     "每日坚持练习，点滴积累成长",
@@ -181,7 +189,6 @@ function showDateAndCount(){
         record.date = todayStr;
         record.times = 0;
     }
-
     document.getElementById('dateCountInfo').innerText = 
     `${todayStr}  今日已完成${record.times}次做题`;
 }
@@ -215,7 +222,8 @@ function getRandomEncourage() {
     return encourageList[idx];
 }
 
-function createQ(){
+// 天逸专用题库
+function createQTianyi(){
     qList = [];
     userAnswers = [];
     wrongArr = [];
@@ -242,10 +250,48 @@ function createQ(){
             let val = a + b;
             let num = Math.floor(Math.random()*20);
             let txt = `${a}+${b}<span class="fill-sym"></span>${num}`;
-            let res;
-            if(val > num) res = '>';
-            else if(val < num) res = '<';
-            else res = '=';
+            let res = val > num ? '>' : (val < num ? '<' : '=');
+            qList.push({type:'compare', txt, res});
+        }
+        userAnswers[i] = "";
+    }
+    document.getElementById("encourageText").innerText = "";
+}
+
+// 天晴专用题库（原三年级难度不变）
+function createQTianqing(){
+    qList = [];
+    userAnswers = [];
+    wrongArr = [];
+    isTimeUp = false;
+    for(let i=0;i<total;i++){
+        let r = Math.random();
+        if(r < 0.35){
+            let a = Math.floor(Math.random()*80)+20;
+            let b = Math.floor(Math.random()*70)+10;
+            let txt = `${a} + ${b} =`;
+            let res = a + b;
+            qList.push({type:'calc', txt, res});
+        }else if(r < 0.7){
+            let a = Math.floor(Math.random()*80)+30;
+            let b = Math.floor(Math.random()*50)+10;
+            if(a < b)[a,b] = [b,a];
+            let txt = `${a} - ${b} =`;
+            let res = a - b;
+            qList.push({type:'calc', txt, res});
+        }else if(r < 0.85){
+            let a = Math.floor(Math.random()*9)+1;
+            let b = Math.floor(Math.random()*9)+1;
+            let txt = `${a} × ${b} =`;
+            let res = a * b;
+            qList.push({type:'calc', txt, res});
+        }else{
+            let a = Math.floor(Math.random()*30)+10;
+            let b = Math.floor(Math.random()*30)+10;
+            let left = a + b;
+            let rightNum = Math.floor(Math.random()*50)+20;
+            let txt = `${a}+${b}<span class="fill-sym"></span>${rightNum}`;
+            let res = left > rightNum ? '>' : (left < rightNum ? '<' : '=');
             qList.push({type:'compare', txt, res});
         }
         userAnswers[i] = "";
@@ -256,24 +302,35 @@ function createQ(){
 function selectOpt(s){
     if(isTimeUp) return;
     currentSel = s;
-    
     document.querySelectorAll('.opt-btn').forEach(btn=>btn.classList.remove('active'));
     event.target.classList.add('active');
-    
     let symEl = document.querySelector(".fill-sym");
     if(symEl) symEl.innerText = s;
 }
 
-function goStart(){
+function goStart(mode){
+    currMode = mode;
     document.getElementById("homePage").style.display = "none";
     document.getElementById("examPage").style.display = "block";
     document.getElementById("wrongPage").style.display = "none";
     now = 0;
     currentSel = "";
     remainSec = COUNT_DOWN_SEC;
-    createQ();
+
+    if(mode === "tianyi"){
+        createQTianyi();
+    }else{
+        createQTianqing();
+    }
     showQ();
     startCountDown();
+}
+
+function backHome(){
+    clearInterval(countDownTimer);
+    document.getElementById("homePage").style.display = "flex";
+    document.getElementById("examPage").style.display = "none";
+    document.getElementById("wrongPage").style.display = "none";
 }
 
 function startCountDown(){
@@ -323,20 +380,8 @@ function showQ(){
 
     if(q.type === 'compare'){
         document.querySelector(".opt-box").style.display = "block";
-        let saved = userAnswers[now];
-        if(saved){
-            currentSel = saved;
-            let btns = document.querySelectorAll('.opt-btn');
-            btns.forEach(b=>b.classList.remove('active'));
-            if(saved === '>') btns[0].classList.add('active');
-            if(saved === '=') btns[1].classList.add('active');
-            if(saved === '<') btns[2].classList.add('active');
-            let symEl = document.querySelector(".fill-sym");
-            if(symEl) symEl.innerText = saved;
-        }
     }else{
         document.querySelector(".input-box").style.display = "block";
-        document.getElementById("userAns").value = userAnswers[now] || "";
         if(!isTimeUp) document.getElementById("userAns").focus();
     }
 
@@ -346,22 +391,12 @@ function showQ(){
     document.getElementById("encourageText").innerText = "";
 }
 
-// 上一题
-function prevQ(){
-    if(isTimeUp) return;
-    if(now <= 0) return;
-    saveCurrentAnswer();
-    now--;
-    showQ();
-}
-
 function nextQ(){
     if(isTimeUp) return;
     saveCurrentAnswer();
     now++;
     if(now >= total){
         document.getElementById("nextBtn").style.display = "none";
-        document.getElementById("prevBtn").style.display = "none";
         document.getElementById("submitBtn").style.display = "inline-block";
         document.getElementById("qShow").innerText = "100道题目已完成，请提交批改";
         document.querySelector(".opt-box").style.display = "none";
@@ -392,7 +427,6 @@ function submitAll(){
     if(wrongArr.length > 0){
         document.getElementById("wrongBtn").style.display = "inline-block";
     }
-    document.getElementById("prevBtn").style.display = "none";
     document.getElementById("nextBtn").style.display = "none";
     document.getElementById("submitBtn").style.display = "none";
 
