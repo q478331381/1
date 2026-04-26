@@ -6,7 +6,7 @@
 <title>综合训练中心</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:微软雅黑;background:#f6f8fc;}
+body{font-family:"微软雅黑",sans-serif;background:#f5f7fa;}
 
 #homePage{
     width:100vw;
@@ -15,11 +15,7 @@ body{font-family:微软雅黑;background:#f6f8fc;}
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    background-color: #f0f4f8;
-    background-image:
-        linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-color: #f5f7fa;
 }
 .home-info{
     font-size:20px;
@@ -30,83 +26,142 @@ body{font-family:微软雅黑;background:#f6f8fc;}
 .home-title{
     font-size:48px;
     font-weight:bold;
-    color:#1976D2;
+    color:#2385ee;
     margin-bottom:40px;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
 }
 .entry-btn{
+    font-size:24px;
+    padding:16px 50px;
+    border:none;
+    border-radius:16px;
+    background:#2385ee;
+    color:#fff;
+    cursor:pointer;
+    box-shadow: 0 4px 15px rgba(35,133,238,0.25);
+    transition: all 0.2s ease;
+    margin:12px 0;
+    width:320px;
+}
+.entry-btn:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(35,133,238,0.35);
+}
+.home-random-motto{
+    font-size:18px;
+    color:#666;
+    margin-top:35px;
+    letter-spacing:1px;
+}
+
+#examPage{display:none;text-align:center;padding:30px;}
+.info{font-size:22px;color:#555;margin-bottom:15px;}
+.time{font-size:22px;color:#e53935;margin-bottom:20px;}
+.q-box{
+    font-size:32px;
+    margin:40px auto;
+    font-weight:500;
+    line-height:2.2;
+    background:#fff;
+    padding:30px 20px;
+    border-radius:16px;
+    box-shadow:0 2px 12px rgba(0,0,0,0.08);
+    max-width:600px;
+    position:relative;
+}
+.symbol-line{
+    display:inline-block;
+    width:60px;
+    text-align:center;
+    border-bottom:3px solid #333;
+    color:#2385ee;
+    font-weight:bold;
+    margin:0 8px;
+}
+
+.speak-btn {
+    font-size: 20px;
+    padding: 8px 16px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #2385ee;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(35,133,238,0.2);
+}
+.speak-btn:hover {
+    background: #1976d2;
+}
+
+.opt-box{margin:30px 0;}
+.symbol-opt{display:none;}
+.abcd-opt{display:none;}
+
+.opt-btn{
+    font-size:26px;
+    padding:14px 30px;
+    margin:12px;
+    border:none;
+    border-radius:12px;
+    background:#fff;
+    border:2px solid #2385ee;
+    color:#2385ee;
+    cursor:pointer;
+    transition:all 0.2s;
+    min-width:90px;
+}
+.opt-btn:hover{
+    background:#eaf4ff;
+}
+.opt-btn.active{
+    background:#2385ee;
+    color:#fff;
+    border-color:#2385ee;
+}
+
+.input-box{display:none;margin:30px 0;}
+#userAns{
+    font-size:36px;
+    width:140px;
+    padding:12px;
+    text-align:center;
+    border:2px solid #ccc;
+    border-radius:12px;
+    outline:none;
+}
+
+.btn{margin-top:40px;}
+button{
     font-size:22px;
-    padding:14px 40px;
+    padding:12px 30px;
+    margin:0 10px;
     border:none;
     border-radius:12px;
     background:#2385ee;
     color:#fff;
     cursor:pointer;
-    box-shadow: 0 4px 12px rgba(35,133,238,0.3);
-    transition: all 0.2s ease;
-    margin:10px 0;
-    width:280px;
+    transition:0.2s;
 }
-.entry-btn:hover{
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(35,133,238,0.4);
-}
-.home-random-motto{
-    font-size:18px;
-    color:#666;
-    margin-top:30px;
-    letter-spacing:1px;
-}
-
-#examPage{display:none;text-align:center;padding:30px;}
-.info{font-size:20px;color:#666;margin-bottom:15px;}
-.time{font-size:20px;color:red;margin-bottom:15px;}
-.q-box{
-    font-size:28px;
-    margin:40px 0;
-    font-weight:bold;
-    position:relative;
-    line-height:1.8;
-}
-.symbol-line{
-    display:inline-block;
-    width:50px;
-    text-align:center;
-    border-bottom:3px solid #333;
-    color:#1976D2;
-    font-weight:bold;
-}
-
-.opt-box{margin:20px 0;}
-/* 大小于按钮组 */
-.symbol-opt{display:none;}
-/* ABCD选项按钮组 */
-.abcd-opt{display:none;}
-
-.opt-btn{
-    font-size:22px;padding:10px 20px;margin:8px;border:none;border-radius:8px;
-    background:#fff;border:2px solid #2385ee;color:#2385ee;cursor:pointer;
-}
-.opt-btn.active{
-    background:#2385ee;color:#fff;
-}
-
-.input-box{display:none;margin:20px 0;}
-#userAns{font-size:30px;width:120px;padding:8px;text-align:center;border:2px solid #999;border-radius:8px;}
-
-.btn{margin-top:30px;}
-button{font-size:20px;padding:10px 26px;margin:0 8px;border:none;border-radius:8px;background:#2385ee;color:#fff;cursor:pointer;}
 #submitBtn{background:#28a745;display:none;}
 #wrongBtn{background:#ff9800;display:none;}
 #backHomeBtn{background:#6c757d;}
-.result{font-size:26px;color:green;font-weight:bold;margin-top:30px;}
-.encourage{font-size:22px;color:#9c27b0;margin-top:15px;line-height:1.6;}
+.result{font-size:28px;color:#28a745;font-weight:bold;margin-top:35px;}
+.encourage{font-size:24px;color:#9c27b0;margin-top:20px;line-height:1.8;}
 
 #wrongPage{display:none;padding:30px;text-align:center;}
-.wrong-title{font-size:30px;color:#e53935;font-weight:bold;margin-bottom:30px;}
-.wrong-item{font-size:20px;margin:15px 0;line-height:1.8;}
-.my-ans{color:#ff5722;}
-.right-ans{color:#4caf50;}
+.wrong-title{font-size:32px;color:#e53935;font-weight:bold;margin-bottom:35px;}
+.wrong-item{
+    font-size:22px;
+    margin:20px auto;
+    line-height:2;
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.06);
+    max-width:600px;
+}
+.my-ans{color:#f57c00;font-weight:500;}
+.right-ans{color:#28a745;font-weight:500;}
 #backBtn{margin-top:30px;background:#2385ee;}
 
 #tianyiSubPage{
@@ -116,12 +171,12 @@ button{font-size:20px;padding:10px 26px;margin:0 8px;border:none;border-radius:8
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    background:#f0f4f8;
+    background:#f5f7fa;
 }
 .sub-title{
-    font-size:36px;
+    font-size:38px;
     font-weight:bold;
-    color:#1976D2;
+    color:#2385ee;
     margin-bottom:50px;
 }
 </style>
@@ -148,15 +203,15 @@ button{font-size:20px;padding:10px 26px;margin:0 8px;border:none;border-radius:8
     <div class="info">第 <span id="curr">1</span> 题 / 共<span id="totalNum">100</span>题</div>
     <div class="time">剩余时间：<span id="countDown">10:00</span></div>
     <div class="q-box" id="qShow"></div>
+    <!-- 发音按钮默认隐藏，只英语模式显示 -->
+    <button id="speakBtn" class="speak-btn" style="display:none;" onclick="speakEnglishWord()">🔊 听发音</button>
 
-    <!-- 大小于号按钮 只给口算用 -->
     <div class="opt-box symbol-opt">
         <button class="opt-btn" onclick="selectOpt('A')">A. ＞</button>
         <button class="opt-btn" onclick="selectOpt('B')">B. ＜</button>
         <button class="opt-btn" onclick="selectOpt('C')">C. ＝</button>
     </div>
 
-    <!-- ABCD选项按钮 给常识、英语用 -->
     <div class="opt-box abcd-opt">
         <button class="opt-btn" onclick="selectOpt('A')">A</button>
         <button class="opt-btn" onclick="selectOpt('B')">B</button>
@@ -248,6 +303,39 @@ const commonPool = [
     {type:'choice',txt:'北极的代表动物是？<br>A.企鹅  B.北极熊  C.狮子  D.大象',res:'B'},
     {type:'choice',txt:'南极的代表动物是？<br>A.熊猫  B.企鹅  C.骆驼  D.老虎',res:'B'}
 ];
+
+function speakEnglishWord() {
+    if (currMode !== 'english') return;
+    let q = qList[now];
+    let word = '';
+    if (q.txt.includes('苹果')) word = 'apple';
+    else if (q.txt.includes('香蕉')) word = 'banana';
+    else if (q.txt.includes('猫')) word = 'cat';
+    else if (q.txt.includes('狗')) word = 'dog';
+    else if (q.txt.includes('红色')) word = 'red';
+    else if (q.txt.includes('蓝色')) word = 'blue';
+    else if (q.txt.includes('黄色')) word = 'yellow';
+    else if (q.txt.includes('绿色')) word = 'green';
+    else if (q.txt.includes('书包')) word = 'bag';
+    else if (q.txt.includes('书本')) word = 'book';
+    else if (q.txt.includes('铅笔')) word = 'pencil';
+    else if (q.txt.includes('尺子')) word = 'ruler';
+    else if (q.txt.includes('老师')) word = 'teacher';
+    else if (q.txt.includes('男孩')) word = 'boy';
+    else if (q.txt.includes('女孩')) word = 'girl';
+    else if (q.txt.includes('一')) word = 'one';
+    else if (q.txt.includes('二')) word = 'two';
+    else if (q.txt.includes('三')) word = 'three';
+    else if (q.txt.includes('四')) word = 'four';
+    else if (q.txt.includes('五')) word = 'five';
+
+    if (!word) return;
+    let utter = new SpeechSynthesisUtterance(word);
+    utter.lang = 'en-US';
+    utter.rate = 0.9;
+    utter.volume = 1;
+    window.speechSynthesis.speak(utter);
+}
 
 function shuffleArr(arr){
     let a = [...arr];
@@ -355,7 +443,6 @@ function createQCommon(){
     userAnswers=[];wrongArr=[];isTimeUp=false;
     for(let i=0;i<total;i++) userAnswers[i]="";
     hideAllOpt();
-    // 常识显示 ABCD 按钮，彻底去掉大小于
     document.querySelector(".abcd-opt").style.display = "block";
 }
 
@@ -483,6 +570,11 @@ function showQ(){
     document.getElementById("submitBtn").style.display="none";
     document.getElementById("wrongBtn").style.display="none";
     document.getElementById("resText").innerText="";
+    document.getElementById("encourageText").innerText="";
+
+    // 关键：只英语训练显示发音按钮，其它全部隐藏
+    let speakBtn = document.getElementById("speakBtn");
+    speakBtn.style.display = (currMode === 'english') ? "inline-block" : "none";
 }
 function nextQ(){
     if(isTimeUp)return;
